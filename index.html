@@ -358,14 +358,7 @@ function layout(ctx, d, k, draw){
   }
   ctx.textBaseline="top";
   // 머리
-  if(draw){
-    ctx.font=F(26,700,SANS); ctx.fillStyle="#B85F1B"; ctx.textAlign="left";
-    ctx.fillText("Rx", x, y);
-    ctx.fillStyle="#6B6259"; ctx.font=F(24,400,SANS); ctx.textAlign="right";
-    ctx.fillText("2026 겨울 · 델리", x+IW, y+2);
-  }
-  y+=Math.round(48*k);
-  txt("나의 인도 찬송시 처방전", F(52,700,SERIF), "#2B2621", Math.round(66*k), Math.round(6*k));
+  txt("흔들릴 때 붙잡을 한 줄", F(52,700,SERIF), "#2B2621", Math.round(66*k), Math.round(6*k));
   if(d.name){ txt(d.name+" 님", F(28,500,SANS), "#6B6259", Math.round(40*k), 0); }
   y+=Math.round(18*k); rule();
 
@@ -403,21 +396,19 @@ function drawCard(d){
   var cv=$("cv"), ctx=cv.getContext("2d");
   // 글자 크기 맞추기
   // 카드가 화면을 가득 채우도록, 들어가는 한 가장 큰 글자 크기를 찾습니다
-  var MAXH=H-150, k, m;
+  var MAXH=H-100, k, m;
   for(k=1.6; k>0.6; k-=0.02){ m=layout(ctx,d,k,false); if(m.bottom-m.top<=MAXH) break; }
   // 배경
   ctx.fillStyle="#1C2230"; ctx.fillRect(0,0,W,H);
   // 카드
   var cardH=m.bottom-m.top;
-  var top=Math.round(Math.max(40,(H-60-cardH)/2));
+  var top=Math.round(Math.max(40,(H-cardH)/2));
   var shift=top-m.top;
   ctx.save();
   ctx.fillStyle="#F5EFE4"; roundRect(ctx,m.X,top,m.CW,cardH,40); ctx.fill();
   ctx.translate(0,shift);
   layout(ctx,d,k,true);
   ctx.restore();
-  ctx.textAlign="center"; ctx.textBaseline="top"; ctx.fillStyle="#6B6259"; ctx.font="400 20px "+SANS;
-  ctx.fillText("흔들릴 때 붙잡는 것 · made by ehanyeong", W/2, Math.min(H-50, top+cardH+22));
   return cv;
 }
 
