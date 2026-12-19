@@ -35,6 +35,7 @@ main{max-width:760px;margin:0 auto;padding:12px 10px 140px}
 .opt .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);background:#DCEAE7;border-radius:99px;padding:1px 9px;margin-bottom:6px}
 .opt .en{font-family:"Gowun Batang",Georgia,serif;font-size:25px;line-height:1.35;font-weight:700;display:block}
 .opt .ko{font-family:"Gowun Batang",Georgia,serif;font-size:19px;line-height:1.45;font-weight:700;color:var(--ink);display:block;margin-top:2px}
+.opt .need{display:block;margin-top:8px;font-weight:700;color:var(--saffron);font-size:16px}
 .opt .tag.mine{color:var(--saffron);background:#FBE3C7}
 .ownbox{display:none;background:#FBEBD9;border:2px solid var(--saffron);border-radius:14px;padding:6px 14px 16px;margin-top:10px}
 .opt .full{font-family:"Gowun Batang",Georgia,serif;color:var(--muted);font-size:16px;display:block;margin-top:4px}
@@ -104,9 +105,9 @@ button.main{font-size:23px;padding:20px}
   </div>
 
   <section class="step" id="s1">
-    <p class="no">1 · 약한 곳</p>
-    <h2>세 가지 중,<br>지금 나에게 제일 약한 곳은?</h2>
-    <p class="help">강의 마지막 장면을 떠올려 보세요.</p>
+    <p class="no">1 · 먼저 흔들리는 곳</p>
+    <h2>세 가지 중, 나는<br>어디가 먼저 흔들릴까요?</h2>
+    <p class="help">가장 가까운 곳 하나를 고르세요. 정답은 없습니다.</p>
     <div class="opts" id="pillars"></div>
   </section>
 
@@ -181,9 +182,9 @@ button.main{font-size:23px;padding:20px}
 
 /* ---------- 내용 ---------- */
 var PILLARS = [
-  {id:"base", name:"안전기지", sub:"돌아갈 품 · 나는 누구의 것인가"},
-  {id:"amb",  name:"모호함에 대한 인내", sub:"몰라도 붙잡는 것 · 누구를 믿는지는 안다"},
-  {id:"conn", name:"사회적 연결", sub:"곁에 서기 · 서로의 곁에, 그 집들의 곁에"}
+  {id:"base", name:"안전기지", sign:"내가 쓸모 있나 싶어질 때", sub:"잘하고 있는지, 인정받는지 자꾸 신경 쓰인다", need:"돌아갈 품"},
+  {id:"amb",  name:"모호함에 대한 인내", sign:"계획이 틀어지면 힘들어질 때", sub:"모르는 게 많으면 불안하고 짜증이 난다", need:"몰라도 붙잡을 것"},
+  {id:"conn", name:"사회적 연결", sign:"혼자라고 느껴질 때", sub:"지치면 말이 없어지고 누가 곁에 있었으면 한다", need:"곁에 있는 사람"}
 ];
 var SCENES = [
   {p:"base", t:"사흘째 되는 날, 내가 여기서 쓸모가 있나 싶다."},
@@ -238,7 +239,7 @@ function order(list){
 function render(){
   var P=$("pillars"); P.innerHTML="";
   PILLARS.forEach(function(p){
-    P.appendChild(btn('<span class="t">'+esc(p.name)+'</span><span class="d">'+esc(p.sub)+'</span>', S.pillar===p.id, false, function(){
+    P.appendChild(btn('<span class="tag">'+esc(p.name)+'</span><span class="t">'+esc(p.sign)+'</span><span class="d">'+esc(p.sub)+'</span><span class="need">→ '+esc(p.need)+'</span>', S.pillar===p.id, false, function(){
       S.pillar=p.id; save(); render(); scrollTo("s2");
     }));
   });
@@ -274,7 +275,7 @@ function sceneText(){
   return (S.scene===null)? "" : SCENES[S.scene].t;
 }
 function missing(){
-  if(!S.pillar) return ["s1","1번 약한 곳을 골라 주세요."];
+  if(!S.pillar) return ["s1","1번에서 하나를 골라 주세요."];
   if(!sceneText()) return ["s2","2번 장면을 골라 주세요."];
   if(S.line===null) return ["s3","3번 찬송시 한 줄을 골라 주세요."];
   if(S.line==="own" && !$("ownTitle").value.trim() && !$("ownLyric").value.trim()) return ["s3","3번 내 찬송의 제목이나 가사를 적어 주세요."];
@@ -362,7 +363,7 @@ function layout(ctx, d, k, draw){
   if(d.name){ txt(d.name+" 님", F(28,500,SANS), "#6B6259", Math.round(40*k), 0); }
   y+=Math.round(18*k); rule();
 
-  lab("약한 곳");
+  lab("먼저 흔들리는 곳");
   txt(d.pillar, F(34,700,SANS), "#2B2621", Math.round(48*k), Math.round(22*k));
   lab("흔들릴 장면");
   txt(d.scene, F(30,400,SANS), "#2B2621", Math.round(46*k), Math.round(22*k));
