@@ -199,7 +199,7 @@ var LINES = [
   {p:"amb",  en:"But I know whom", ko:"다 알 수 없어도, 내가 믿는 그 분은 압니다", full:"But I know whom I have believed", src:"310장 「아 하나님의 은혜로」"},
   {p:"amb",  en:"Sweet peace", ko:"애쓰지 않아도 찾아오는 평화", full:"Sweet peace, the gift of God's love", src:"410장 「내 맘에 한 노래 있어」"},
   {p:"conn", en:"Do not pass me by", ko:"저를 지나치지 마소서", full:"Pass me not, O gentle Savior", src:"279장 「인애하신 구세주여」"},
-  {p:"conn", en:"The songs I cannot sing", ko:"부르지 못한 노래까지 들으시는 분", full:"And Jesus, listening, can hear the songs I cannot sing", src:"428장 「내 영혼에 햇빛 비치니」"}
+  {p:"conn", en:"The songs|I cannot sing", ko:"부르지 못한 노래까지 들으시는 분", full:"And Jesus, listening, can hear the songs I cannot sing", src:"428장 「내 영혼에 햇빛 비치니」"}
 ];
 function pillarName(id){for(var i=0;i<PILLARS.length;i++)if(PILLARS[i].id===id)return PILLARS[i].name;return "";}
 
@@ -252,7 +252,7 @@ function render(){
   var L=$("lines"); L.innerHTML="";
   order(LINES).forEach(function(i){
     var l=LINES[i];
-    L.appendChild(btn('<span class="tag">'+esc(pillarName(l.p))+'</span><span class="en" lang="en">'+esc(l.en)+'</span><span class="ko">'+esc(l.ko)+'</span><span class="full" lang="en">'+esc(l.full)+'</span><span class="src">'+esc(l.src)+'</span>', S.line===i, S.pillar && l.p!==S.pillar, function(){
+    L.appendChild(btn('<span class="tag">'+esc(pillarName(l.p))+'</span><span class="en" lang="en">'+esc(l.en.replace("|"," "))+'</span><span class="ko">'+esc(l.ko)+'</span><span class="full" lang="en">'+esc(l.full)+'</span><span class="src">'+esc(l.src)+'</span>', S.line===i, S.pillar && l.p!==S.pillar, function(){
       S.line=i; save(); render(); scrollTo("s4");
     }));
   });
@@ -314,17 +314,33 @@ function wrap(ctx, text, maxW){
   return lines;
 }
 
+// 줄 수는 그대로 두고 줄 길이를 고르게 맞춥니다(한 단어만 따로 떨어지지 않게)
+function balanced(ctx, text, maxW){
+  if(text.indexOf("|")>=0){
+    var one=text.replace(/\|/g," ");
+    if(ctx.measureText(one).width<=maxW) return [one];
+    var out=[]; text.split("|").forEach(function(seg){ out=out.concat(wrap(ctx,seg,maxW)); }); return out;
+  }
+  var base=wrap(ctx,text,maxW);
+  if(base.length<2) return base;
+  var lo=maxW*0.45, hi=maxW, best=base;
+  for(var i=0;i<14;i++){
+    var mid=(lo+hi)/2, t=wrap(ctx,text,mid);
+    if(t.length<=base.length){ best=t; hi=mid; } else lo=mid;
+  }
+  return best;
+}
 function layout(ctx, d, k, draw){
-  var X=96, CW=W-2*X, PAD=64, IW=CW-2*PAD;
+  var X=40, CW=W-2*X, PAD=Math.round(68*Math.min(k,1.2)), IW=CW-2*PAD;
   var y=0;
   var blocks=[];
   function F(px,w,fam){ return (w||400)+" "+Math.round(px*k)+"px "+fam; }
   function label(t){ blocks.push({type:"label", t:t}); }
   // 측정과 그리기를 한 번에
-  var top=500, x=X+PAD;
+  var top=0, x=X+PAD;
   y=top+PAD;
   function txt(t, font, color, lh, gapAfter, align){
-    ctx.font=font; var ls=wrap(ctx,t,IW);
+    ctx.font=font; var ls=balanced(ctx,t,IW);
     ls.forEach(function(line){
       if(draw){ ctx.fillStyle=color; ctx.textAlign=align||"left"; ctx.fillText(line, align==="center"? W/2 : x, y); }
       y+=lh;
@@ -386,24 +402,22 @@ function roundRect(ctx,x,y,w,h,r){
 function drawCard(d){
   var cv=$("cv"), ctx=cv.getContext("2d");
   // 글자 크기 맞추기
-  var k=1, m;
-  for(var i=0;i<12;i++){ m=layout(ctx,d,k,false); if(m.bottom<=H-90) break; k-=0.05; }
+  // 카드가 화면을 가득 채우도록, 들어가는 한 가장 큰 글자 크기를 찾습니다
+  var MAXH=H-150, k, m;
+  for(k=1.6; k>0.6; k-=0.02){ m=layout(ctx,d,k,false); if(m.bottom-m.top<=MAXH) break; }
   // 배경
   ctx.fillStyle="#1C2230"; ctx.fillRect(0,0,W,H);
-  // 위쪽(잠금화면 시계 자리)에는 작은 표식만
-  ctx.textBaseline="top"; ctx.textAlign="center";
-  ctx.fillStyle="#F0B45A"; ctx.font="700 26px "+SANS; ctx.fillText("흔들릴 때 붙잡는 것", W/2, 410);
   // 카드
   var cardH=m.bottom-m.top;
-  var top=Math.max(470, Math.min(m.top, H-90-cardH));
+  var top=Math.round(Math.max(40,(H-60-cardH)/2));
   var shift=top-m.top;
   ctx.save();
-  ctx.fillStyle="#F5EFE4"; roundRect(ctx,m.X,top,m.CW,cardH,36); ctx.fill();
+  ctx.fillStyle="#F5EFE4"; roundRect(ctx,m.X,top,m.CW,cardH,40); ctx.fill();
   ctx.translate(0,shift);
   layout(ctx,d,k,true);
   ctx.restore();
   ctx.textAlign="center"; ctx.textBaseline="top"; ctx.fillStyle="#6B6259"; ctx.font="400 20px "+SANS;
-  ctx.fillText("made by ehanyeong", W/2, H-56);
+  ctx.fillText("흔들릴 때 붙잡는 것 · made by ehanyeong", W/2, Math.min(H-50, top+cardH+22));
   return cv;
 }
 
