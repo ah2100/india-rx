@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나의 인도 찬송시 처방전</title>
-<meta name="description" content="인도 단기선교 사전교육 실습 — 나의 인도 찬송시 처방전 만들기">
+<title>흔들릴 때 붙잡을 한 줄</title>
+<meta name="description" content="인도 단기선교 사전교육 실습 — 흔들릴 때 붙잡을 한 줄">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@ button.main{font-size:23px;padding:20px}
 <body>
 <header><div class="wrap">
   <p class="k">인도 단기선교 사전교육 · 실습</p>
-  <h1>나의 인도<br>찬송시 처방전</h1>
+  <h1>흔들릴 때<br>붙잡을 한 줄</h1>
   <p>조에서 이야기를 나눈 뒤 채워 주세요.<br>쓴 내용은 어디로도 보내지지 않고,<br>이 휴대폰에 이미지로만 저장됩니다.</p>
 </div></header>
 
@@ -104,23 +104,23 @@ button.main{font-size:23px;padding:20px}
   </div>
 
   <section class="step" id="s1">
-    <p class="no">1 · 진단</p>
+    <p class="no">1 · 약한 곳</p>
     <h2>세 가지 중,<br>지금 나에게 제일 약한 곳은?</h2>
     <p class="help">강의 마지막 장면을 떠올려 보세요.</p>
     <div class="opts" id="pillars"></div>
   </section>
 
   <section class="step" id="s2">
-    <p class="no">2 · 증상</p>
+    <p class="no">2 · 흔들릴 장면</p>
     <h2>인도에서 내가<br>흔들릴 것 같은 장면은?</h2>
-    <p class="help">하나만 고르세요. 진단과 맞는 장면이 위에 나옵니다.</p>
+    <p class="help">하나만 고르세요. 1번에서 고른 곳과 맞는 장면이 위에 나옵니다.</p>
     <div class="opts" id="scenes"></div>
     <label class="small" for="ownScene">내 장면을 직접 쓰고 싶다면</label>
     <input type="text" id="ownScene" maxlength="40" placeholder="예: 아침에 일어나기 싫을 때" autocomplete="off">
   </section>
 
   <section class="step" id="s3">
-    <p class="no">3 · 처방</p>
+    <p class="no">3 · 붙잡을 한 줄</p>
     <h2>그때 꺼낼<br>찬송시 한 줄은?</h2>
     <p class="help">짧은 줄은 외워서 가져가세요.</p>
     <div class="opts" id="lines"></div>
@@ -133,7 +133,7 @@ button.main{font-size:23px;padding:20px}
   </section>
 
   <section class="step" id="s4">
-    <p class="no">4 · 복용법</p>
+    <p class="no">4 · 꺼낼 때</p>
     <h2>언제, 무엇을 할까요?</h2>
     <p class="help">“~할 때, 나는 ~한다”로 미리 정해 두면 그 순간에 꺼내기 쉽습니다.</p>
     <div class="sentence">
@@ -146,13 +146,13 @@ button.main{font-size:23px;padding:20px}
   </section>
 
   <section class="step" id="s5">
-    <p class="no">5 · 동행 처방</p>
-    <h2>옆 사람이 불러 주는<br>한 줄을 받아 적으세요</h2>
-    <p class="help">내 처방전을 옆 사람에게 읽어 주면, 그 사람이 “그때 나는 너에게 ○○해 줄게”를 말해 줍니다.</p>
+    <p class="no">5 · 짝의 한 줄</p>
+    <h2>짝이 불러 주는<br>한 줄을 받아 적으세요</h2>
+    <p class="help">내 카드를 짝에게 읽어 주면, 짝이 “그때 나는 너에게 ○○해 줄게”를 말해 줍니다.</p>
     <input type="text" id="buddy" maxlength="44" placeholder="그때 나는 너에게 물 한 병 건네줄게" autocomplete="off">
-    <label class="small" for="buddyName">처방해 준 사람 (선택)</label>
+    <label class="small" for="buddyName">짝 이름 (선택)</label>
     <input type="text" id="buddyName" maxlength="12" placeholder="이름 또는 애칭" autocomplete="off">
-    <label class="small" for="myName">내 이름 (선택 · 처방전에 표시)</label>
+    <label class="small" for="myName">내 이름 (선택 · 카드에 표시)</label>
     <input type="text" id="myName" maxlength="12" placeholder="비워 두어도 됩니다" autocomplete="off">
   </section>
 
@@ -161,12 +161,12 @@ button.main{font-size:23px;padding:20px}
 
 <div class="bar"><div class="in">
   <p class="msg" id="msg"></p>
-  <button class="main" id="make" type="button">처방전 만들기</button>
+  <button class="main" id="make" type="button">내 카드 만들기</button>
 </div></div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="완성된 처방전">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="완성된 카드">
   <div class="in">
-    <img id="preview" alt="완성된 나의 인도 찬송시 처방전">
+    <img id="preview" alt="완성된 흔들릴 때 붙잡을 한 줄 카드">
     <button class="main" id="save" type="button">사진첩에 저장</button>
     <p class="tip" id="tip"></p>
     <button class="sub" id="back" type="button">다시 고치기</button>
@@ -274,11 +274,11 @@ function sceneText(){
   return (S.scene===null)? "" : SCENES[S.scene].t;
 }
 function missing(){
-  if(!S.pillar) return ["s1","1번 진단을 골라 주세요."];
+  if(!S.pillar) return ["s1","1번 약한 곳을 골라 주세요."];
   if(!sceneText()) return ["s2","2번 장면을 골라 주세요."];
   if(S.line===null) return ["s3","3번 찬송시 한 줄을 골라 주세요."];
   if(S.line==="own" && !$("ownTitle").value.trim() && !$("ownLyric").value.trim()) return ["s3","3번 내 찬송의 제목이나 가사를 적어 주세요."];
-  if(!$("when").value.trim() || !$("act").value.trim()) return ["s4","4번 복용법 두 칸을 채워 주세요."];
+  if(!$("when").value.trim() || !$("act").value.trim()) return ["s4","4번 두 칸을 채워 주세요."];
   return null;
 }
 function clean(s){ return s.trim().replace(/[.。]+$/,"").replace(/\s+/g," "); }
@@ -362,12 +362,12 @@ function layout(ctx, d, k, draw){
   if(d.name){ txt(d.name+" 님", F(28,500,SANS), "#6B6259", Math.round(40*k), 0); }
   y+=Math.round(18*k); rule();
 
-  lab("진단 · 약한 곳");
+  lab("약한 곳");
   txt(d.pillar, F(34,700,SANS), "#2B2621", Math.round(48*k), Math.round(22*k));
-  lab("증상 · 흔들릴 장면");
+  lab("흔들릴 장면");
   txt(d.scene, F(30,400,SANS), "#2B2621", Math.round(46*k), Math.round(22*k));
   rule();
-  lab("처방 · 꺼낼 한 줄");
+  lab("붙잡을 한 줄");
   if(d.own){
     txt(d.ko, F(48,700,SERIF), "#B85F1B", Math.round(66*k), Math.round(14*k));
     if(d.src) txt(d.src, F(26,400,SANS), "#6B6259", Math.round(38*k), Math.round(22*k)); else y+=Math.round(8*k);
@@ -378,10 +378,10 @@ function layout(ctx, d, k, draw){
     txt(d.src, F(24,400,SANS), "#6B6259", Math.round(36*k), Math.round(22*k));
   }
   rule();
-  lab("복용법");
+  lab("꺼낼 때");
   txt(d.when+" 때, 나는 "+d.act+"다.", F(31,500,SANS), "#2B2621", Math.round(48*k), Math.round(22*k));
   if(d.buddy){
-    lab("동행 처방");
+    lab("짝의 한 줄");
     txt("“"+d.buddy+"”"+(d.buddyName? "  — "+d.buddyName : ""), F(30,400,SANS), "#2B2621", Math.round(46*k), Math.round(12*k));
   }
   y+=PAD-Math.round(10*k);
@@ -454,10 +454,10 @@ $("make").addEventListener("click", function(){
       try{ canShare=!!(navigator.canShare && navigator.canShare({files:[new File([b],"india-rx.png",{type:"image/png"})]})); }catch(e){}
       $("save").textContent = canShare? "사진첩에 저장" : "이미지 내려받기";
       $("tip").innerHTML = isIOS
-        ? "<b>아이폰</b>: 위 버튼을 누르고 <b>‘이미지 저장’</b>을 고르세요. 안 되면 처방전 그림을 <b>길게 눌러</b> ‘사진 앱에 저장’을 누르세요.<br>저장한 뒤 잠금화면으로 설정해 두면 인터넷 없이도 볼 수 있습니다."
+        ? "<b>아이폰</b>: 위 버튼을 누르고 <b>‘이미지 저장’</b>을 고르세요. 안 되면 카드 그림을 <b>길게 눌러</b> ‘사진 앱에 저장’을 누르세요.<br>저장한 뒤 잠금화면으로 설정해 두면 인터넷 없이도 볼 수 있습니다."
         : "<b>안드로이드</b>: 위 버튼을 누르면 저장됩니다. 공유 창이 뜨면 <b>‘갤러리’</b>나 <b>‘저장’</b>을 고르세요. 안 되면 그림을 <b>길게 눌러</b> 저장하세요.<br>잠금화면으로 설정해 두면 인터넷 없이도 볼 수 있습니다.";
       $("sheet").classList.add("on"); $("sheet").scrollTop=0;
-      $("make").disabled=false; $("make").textContent="처방전 만들기";
+      $("make").disabled=false; $("make").textContent="내 카드 만들기";
     },"image/png");
   });
 });
@@ -465,12 +465,12 @@ $("make").addEventListener("click", function(){
 $("save").addEventListener("click", function(){
   if(!blob) return;
   var file;
-  try{ file=new File([blob],"나의-인도-처방전.png",{type:"image/png"}); }catch(e){}
+  try{ file=new File([blob],"흔들릴-때-붙잡을-한-줄.png",{type:"image/png"}); }catch(e){}
   if(file && navigator.canShare && navigator.canShare({files:[file]})){
-    navigator.share({files:[file], title:"나의 인도 찬송시 처방전"}).catch(function(){});
+    navigator.share({files:[file], title:"흔들릴 때 붙잡을 한 줄"}).catch(function(){});
     return;
   }
-  var a=document.createElement("a"); a.href=url; a.download="나의-인도-처방전.png";
+  var a=document.createElement("a"); a.href=url; a.download="흔들릴-때-붙잡을-한-줄.png";
   document.body.appendChild(a); a.click(); a.remove();
 });
 $("back").addEventListener("click", function(){ $("sheet").classList.remove("on"); });
