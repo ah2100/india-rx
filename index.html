@@ -34,6 +34,9 @@ main{max-width:760px;margin:0 auto;padding:12px 10px 140px}
 .opt .d{color:var(--muted);font-size:15px;display:block;margin-top:2px}
 .opt .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);background:#DCEAE7;border-radius:99px;padding:1px 9px;margin-bottom:6px}
 .opt .en{font-family:"Gowun Batang",Georgia,serif;font-size:25px;line-height:1.35;font-weight:700;display:block}
+.opt .ko{font-family:"Gowun Batang",Georgia,serif;font-size:19px;line-height:1.45;font-weight:700;color:var(--ink);display:block;margin-top:2px}
+.opt .tag.mine{color:var(--saffron);background:#FBE3C7}
+.ownbox{display:none;background:#FBEBD9;border:2px solid var(--saffron);border-radius:14px;padding:6px 14px 16px;margin-top:10px}
 .opt .full{font-family:"Gowun Batang",Georgia,serif;color:var(--muted);font-size:16px;display:block;margin-top:4px}
 .opt .src{color:var(--muted);font-size:15px;display:block;margin-top:6px}
 .opt[aria-pressed="true"]{border-color:var(--saffron);background:#FBEBD9;box-shadow:0 0 0 2px var(--saffron) inset}
@@ -75,6 +78,7 @@ header .k{font-size:17px}
 .opt .tag{font-size:15px}
 .opt .en{font-size:32px}
 .opt .full{font-size:19px}
+.opt .ko{font-size:24px}
 .opt .src{font-size:17px}
 .sentence .glue{font-size:21px}
 input[type=text]{font-size:21px;padding:16px 18px}
@@ -120,6 +124,12 @@ button.main{font-size:23px;padding:20px}
     <h2>그때 꺼낼<br>찬송시 한 줄은?</h2>
     <p class="help">짧은 줄은 외워서 가져가세요.</p>
     <div class="opts" id="lines"></div>
+    <div id="ownBox" class="ownbox">
+      <label class="small" for="ownTitle">찬송 제목 (장 번호가 있으면 함께)</label>
+      <input type="text" id="ownTitle" maxlength="30" placeholder="예: 369장 「죄 짐 맡은 우리 구주」" autocomplete="off">
+      <label class="small" for="ownLyric">붙잡고 싶은 가사 한 줄</label>
+      <input type="text" id="ownLyric" maxlength="40" placeholder="외울 수 있을 만큼 짧게" autocomplete="off">
+    </div>
   </section>
 
   <section class="step" id="s4">
@@ -184,12 +194,12 @@ var SCENES = [
   {p:"conn", t:"가정방문 중, 우리 팀 한 사람이 뒤에서 조용히 처진다."}
 ];
 var LINES = [
-  {p:"base", en:"I am His own", full:"And He tells me I am His own", src:"442장 「저 장미꽃 위에 이슬」"},
-  {p:"base", en:"I'd rather have Jesus", full:"I'd rather have Jesus than silver or gold", src:"94장 「주 예수보다 더 귀한 것은 없네」"},
-  {p:"amb",  en:"But I know whom", full:"But I know whom I have believed", src:"310장 「아 하나님의 은혜로」"},
-  {p:"amb",  en:"Sweet peace", full:"Sweet peace, the gift of God's love", src:"410장 「내 맘에 한 노래 있어」"},
-  {p:"conn", en:"Do not pass me by", full:"While on others Thou art calling, do not pass me by", src:"279장 「인애하신 구세주여」"},
-  {p:"conn", en:"The songs I cannot sing", full:"And Jesus, listening, can hear the songs I cannot sing", src:"428장 「내 영혼에 햇빛 비치니」"}
+  {p:"base", en:"I am His own", ko:"나는 그분의 것", full:"And He tells me I am His own", src:"442장 「저 장미꽃 위에 이슬」"},
+  {p:"base", en:"I'd rather have Jesus", ko:"은이나 금보다, 나는 예수를", full:"I'd rather have Jesus than silver or gold", src:"94장 「주 예수보다 더 귀한 것은 없네」"},
+  {p:"amb",  en:"But I know whom", ko:"다 몰라도, 나는 그분을 안다", full:"But I know whom I have believed", src:"310장 「아 하나님의 은혜로」"},
+  {p:"amb",  en:"Sweet peace", ko:"애쓰지 않아도 찾아오는 평화", full:"Sweet peace, the gift of God's love", src:"410장 「내 맘에 한 노래 있어」"},
+  {p:"conn", en:"Do not pass me by", ko:"저를 지나치지 마소서", full:"Pass me not, O gentle Savior", src:"279장 「인애하신 구세주여」"},
+  {p:"conn", en:"The songs I cannot sing", ko:"부르지 못한 노래까지 들으시는 분", full:"And Jesus, listening, can hear the songs I cannot sing", src:"428장 「내 영혼에 햇빛 비치니」"}
 ];
 function pillarName(id){for(var i=0;i<PILLARS.length;i++)if(PILLARS[i].id===id)return PILLARS[i].name;return "";}
 
@@ -200,14 +210,14 @@ function load(){
   try{
     var d = JSON.parse(localStorage.getItem(KEY)||"null");
     if(!d) return;
-    S.pillar=d.pillar||null; S.scene=(d.scene===0||d.scene)?d.scene:null; S.line=(d.line===0||d.line)?d.line:null;
-    ["ownScene","when","act","buddy","buddyName","myName"].forEach(function(k){ if(d[k]) $(k).value=d[k]; });
+    S.pillar=d.pillar||null; S.scene=(d.scene===0||d.scene)?d.scene:null; S.line=(d.line===0||d.line)?d.line:null; if(typeof S.line==="number" && !LINES[S.line]) S.line=null;
+    ["ownScene","when","act","buddy","buddyName","myName","ownTitle","ownLyric"].forEach(function(k){ if(d[k]) $(k).value=d[k]; });
   }catch(e){}
 }
 function save(){
   try{
     var d={pillar:S.pillar,scene:S.scene,line:S.line};
-    ["ownScene","when","act","buddy","buddyName","myName"].forEach(function(k){ d[k]=$(k).value; });
+    ["ownScene","when","act","buddy","buddyName","myName","ownTitle","ownLyric"].forEach(function(k){ d[k]=$(k).value; });
     localStorage.setItem(KEY, JSON.stringify(d));
   }catch(e){}
 }
@@ -242,10 +252,15 @@ function render(){
   var L=$("lines"); L.innerHTML="";
   order(LINES).forEach(function(i){
     var l=LINES[i];
-    L.appendChild(btn('<span class="tag">'+esc(pillarName(l.p))+'</span><span class="en" lang="en">'+esc(l.en)+'</span><span class="full" lang="en">'+esc(l.full)+'</span><span class="src">'+esc(l.src)+'</span>', S.line===i, S.pillar && l.p!==S.pillar, function(){
+    L.appendChild(btn('<span class="tag">'+esc(pillarName(l.p))+'</span><span class="en" lang="en">'+esc(l.en)+'</span><span class="ko">'+esc(l.ko)+'</span><span class="full" lang="en">'+esc(l.full)+'</span><span class="src">'+esc(l.src)+'</span>', S.line===i, S.pillar && l.p!==S.pillar, function(){
       S.line=i; save(); render(); scrollTo("s4");
     }));
   });
+  L.appendChild(btn('<span class="tag mine">내 찬송</span><span class="t">내가 붙잡고 싶은 찬송이 따로 있어요</span><span class="d">제목과 가사 한 줄을 직접 적습니다</span>', S.line==="own", false, function(){
+    S.line="own"; save(); render();
+    setTimeout(function(){ $("ownTitle").focus(); }, 150);
+  }));
+  $("ownBox").style.display = (S.line==="own")? "block" : "none";
 }
 function scrollTo(id){
   var el=$(id); if(!el) return;
@@ -262,6 +277,7 @@ function missing(){
   if(!S.pillar) return ["s1","1번 진단을 골라 주세요."];
   if(!sceneText()) return ["s2","2번 장면을 골라 주세요."];
   if(S.line===null) return ["s3","3번 찬송시 한 줄을 골라 주세요."];
+  if(S.line==="own" && !$("ownTitle").value.trim() && !$("ownLyric").value.trim()) return ["s3","3번 내 찬송의 제목이나 가사를 적어 주세요."];
   if(!$("when").value.trim() || !$("act").value.trim()) return ["s4","4번 복용법 두 칸을 채워 주세요."];
   return null;
 }
@@ -343,9 +359,15 @@ function layout(ctx, d, k, draw){
   txt(d.scene, F(30,400,SANS), "#2B2621", Math.round(46*k), Math.round(22*k));
   rule();
   lab("처방 · 꺼낼 한 줄");
-  txt(d.en, F(64,700,SERIF), "#B85F1B", Math.round(80*k), Math.round(10*k));
-  txt(d.full, F(27,400,SERIF), "#6B6259", Math.round(40*k), Math.round(4*k));
-  txt(d.src, F(24,400,SANS), "#6B6259", Math.round(36*k), Math.round(22*k));
+  if(d.own){
+    txt(d.ko, F(48,700,SERIF), "#B85F1B", Math.round(66*k), Math.round(14*k));
+    if(d.src) txt(d.src, F(26,400,SANS), "#6B6259", Math.round(38*k), Math.round(22*k)); else y+=Math.round(8*k);
+  } else {
+    txt(d.en, F(64,700,SERIF), "#B85F1B", Math.round(80*k), Math.round(6*k));
+    txt(d.ko, F(38,700,SERIF), "#2B2621", Math.round(54*k), Math.round(14*k));
+    txt(d.full, F(25,400,SERIF), "#6B6259", Math.round(38*k), Math.round(4*k));
+    txt(d.src, F(24,400,SANS), "#6B6259", Math.round(36*k), Math.round(22*k));
+  }
   rule();
   lab("복용법");
   txt(d.when+" 때, 나는 "+d.act+"다.", F(31,500,SANS), "#2B2621", Math.round(48*k), Math.round(22*k));
@@ -388,10 +410,14 @@ function drawCard(d){
 /* ---------- 만들기 · 저장 ---------- */
 var blob=null, url=null;
 function data(){
-  var l=LINES[S.line];
+  var l;
+  if(S.line==="own"){
+    var t=clean($("ownTitle").value), y=clean($("ownLyric").value);
+    l = y ? {en:"", ko:y, full:"", src:t, own:true} : {en:"", ko:t, full:"", src:"", own:true};
+  } else l=LINES[S.line];
   return {
     pillar:pillarName(S.pillar), scene:sceneText(),
-    en:l.en, full:l.full, src:l.src,
+    en:l.en, ko:l.ko, full:l.full, src:l.src, own:!!l.own,
     when:whenText(), act:actText(),
     buddy:clean($("buddy").value), buddyName:clean($("buddyName").value), name:clean($("myName").value)
   };
@@ -445,7 +471,7 @@ $("save").addEventListener("click", function(){
 $("back").addEventListener("click", function(){ $("sheet").classList.remove("on"); });
 
 /* ---------- 입력 저장 ---------- */
-["when","act","buddy","buddyName","myName"].forEach(function(k){ $(k).addEventListener("input", save); });
+["when","act","buddy","buddyName","myName","ownTitle","ownLyric"].forEach(function(k){ $(k).addEventListener("input", save); });
 $("ownScene").addEventListener("input", function(){ save(); render(); });
 
 /* ---------- 카카오톡 인앱 브라우저 ---------- */
